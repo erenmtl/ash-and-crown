@@ -943,13 +943,43 @@ textarea {
 }
 
 /* War Banner & Royal Court */
+.scene-banner {
+  width: 100%;
+  height: 112px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-gold);
+  margin-bottom: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  position: relative;
+  background: var(--bg-stone-elevated);
+}
+
+.scene-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.scene-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgba(17, 14, 11, 0.72) 100%);
+  pointer-events: none;
+}
+
 .war-banner {
-  background: linear-gradient(180deg, #4a1e1e 0%, #2d1212 100%);
+  background:
+    linear-gradient(180deg, rgba(42, 16, 16, 0.72) 0%, rgba(28, 11, 11, 0.92) 100%),
+    url("../assets/scene-war.jpg") center / cover no-repeat;
   border: 1px solid #c95252;
   border-radius: var(--radius-md);
-  padding: 10px 12px;
+  padding: 14px 12px;
   margin-bottom: 12px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.38);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.48);
   animation: cardPopIn 0.24s ease-out;
 }
 
@@ -1141,8 +1171,8 @@ textarea {
   justify-content: space-between;
   padding: calc(18px + var(--safe-top)) 20px calc(26px + var(--safe-bottom));
   background:
-    radial-gradient(circle at 50% 24%, rgba(212, 168, 79, 0.16), transparent 55%),
-    linear-gradient(180deg, #1b1611 0%, #110e0b 100%);
+    linear-gradient(180deg, rgba(17, 14, 11, 0.55) 0%, rgba(17, 14, 11, 0.78) 55%, rgba(14, 11, 9, 0.96) 100%),
+    url("../assets/hero-banner.jpg") center / cover no-repeat;
 }
 
 .title-screen[hidden] {

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ash-and-crown-cache-v2';
+const CACHE_NAME = 'ash-and-crown-cache-v3';
 
 const CORE_ASSETS = [
   './',
@@ -8,6 +8,10 @@ const CORE_ASSETS = [
   './assets/icon-180.png',
   './assets/icon-192.png',
   './assets/icon-512.png',
+  './assets/hero-banner.jpg',
+  './assets/scene-war.jpg',
+  './assets/scene-court.jpg',
+  './assets/scene-estates.jpg',
   './css/styles.css',
   './js/i18n.js',
   './js/audio.js',

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1c1814" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ash &amp; Crown" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="description" content="Kül ve Taç Günlükleri — Orta Çağ yaşam ve hanedan simülasyonu." />
+  <title>Kül ve Taç Günlükleri</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-180.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Identity & Stat Header -->
+    <header class="top-header" aria-label="Karakter Durumu">
+      <div class="character-banner">
+        <div class="character-identity">
+          <h1 id="char-name" class="char-name">...</h1>
+          <span id="char-title" class="char-title">...</span>
+          <div id="trait-badges" class="trait-badges" aria-label="Özellikler"></div>
+        </div>
+        <div class="header-right">
+          <button id="btn-menu" class="btn-lang" type="button" aria-label="Ana Menü">Menü</button>
+          <button id="btn-mute" class="btn-icon-sm" type="button" aria-label="Ses Aç/Kapat">🔊</button>
+          <button id="btn-archive" class="btn-icon-sm" type="button" aria-label="Arşiv ve Başarımlar">🏆</button>
+          <button id="btn-new-dynasty" class="btn-icon-sm" type="button" aria-label="Yeni Hanedan">↺</button>
+          <button id="btn-lang" class="btn-lang" type="button" aria-label="Dil Değiştir">TR</button>
+          <div class="age-badge" aria-label="Yaş">
+            <span id="lbl-age" class="age-label">YAŞ</span>
+            <span id="stat-age" class="age-value">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="crisis-banner" class="crisis-banner" hidden></div>
+
+      <div class="stats-grid" role="list" aria-label="Karakter Özellikleri">
+        <div class="stat-pill stat-gold" role="listitem">
+          <div class="stat-top">
+            <span class="stat-icon" aria-hidden="true">🪙</span>
+            <span id="lbl-gold" class="stat-label">Altın</span>
+          </div>
+          <span id="stat-gold" class="stat-value">0</span>
+        </div>
+
+        <div class="stat-pill stat-health" role="listitem">
+          <div class="stat-top">
+            <span class="stat-icon" aria-hidden="true">❤️</span>
+            <span id="lbl-health" class="stat-label">Sağlık</span>
+            <span id="stat-health-val" class="stat-num">90</span>
+          </div>
+          <div class="stat-bar">
+            <div id="bar-health" class="stat-bar-fill fill-health" style="width: 90%"></div>
+          </div>
+        </div>
+
+        <div class="stat-pill stat-happiness" role="listitem">
+          <div class="stat-top">
+            <span class="stat-icon" aria-hidden="true">☀️</span>
+            <span id="lbl-happiness" class="stat-label">Mutluluk</span>
+            <span id="stat-happiness-val" class="stat-num">75</span>
+          </div>
+          <div class="stat-bar">
+            <div id="bar-happiness" class="stat-bar-fill fill-happiness" style="width: 75%"></div>
+          </div>
+        </div>
+
+        <div class="stat-pill stat-fame" role="listitem">
+          <div class="stat-top">
+            <span class="stat-icon" aria-hidden="true">👑</span>
+            <span id="lbl-fame" class="stat-label">Şöhret</span>
+            <span id="stat-fame-val" class="stat-num">5</span>
+          </div>
+          <div class="stat-bar">
+            <div id="bar-fame" class="stat-bar-fill fill-fame" style="width: 5%"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content Area -->
+    <main class="main-stage" id="main-stage">
+      <!-- Tab 1: Chronicle (Core Event Log) -->
+      <section id="view-chronicle" class="tab-view active" aria-label="Günlük">
+        <div id="event-log" class="event-log" role="log" aria-live="polite"></div>
+      </section>
+
+      <!-- Tab 2: Activities / Career -->
+      <section id="view-actions" class="tab-view" aria-label="Etkinlikler ve Kariyer" hidden>
+        <div class="panel-header">
+          <h2 id="hdr-career">Etkinlikler &amp; Kariyer</h2>
+          <span id="actions-remaining" class="pill-counter">2 / 2 uğraş</span>
+        </div>
+        <div id="skills-grid" class="skills-grid" aria-label="Beceriler"></div>
+        <div id="career-section" class="career-section"></div>
+        <h3 id="hdr-pursuits" class="sub-section-title">Yıllık Uğraşlar</h3>
+        <div id="actions-list" class="card-list"></div>
+      </section>
+
+      <!-- Tab 3: Estates / Properties -->
+      <section id="view-estates" class="tab-view" aria-label="Mülkler" hidden>
+        <div class="panel-header">
+          <h2 id="hdr-estates">Mülkler &amp; Topraklar</h2>
+          <span id="estates-net-badge" class="pill-counter wealth-badge">Net: 0g / yıl</span>
+        </div>
+        <div id="estates-details" class="card-list"></div>
+      </section>
+
+      <!-- Tab 4: Family -->
+      <section id="view-family" class="tab-view" aria-label="Aile" hidden>
+        <div class="panel-header">
+          <h2 id="hdr-family">Hane &amp; Akrabalar</h2>
+          <span id="family-wealth-badge" class="pill-counter wealth-badge">Köylü</span>
+        </div>
+        <div id="family-details" class="card-list"></div>
+      </section>
+
+      <!-- Tab 5: Court & Character Ledger -->
+      <section id="view-character" class="tab-view" aria-label="Saray ve Kayıt" hidden>
+        <div class="panel-header">
+          <h2 id="hdr-ledger">Saray &amp; Kayıt</h2>
+          <button id="btn-new-life-inline" class="btn-subtle" type="button">Yeni Hayat</button>
+        </div>
+        <div id="war-banner" class="war-banner" hidden></div>
+        <div id="governance-section" class="career-section"></div>
+        <div id="court-section" class="career-section"></div>
+        <div id="character-details" class="parchment-panel"></div>
+      </section>
+    </main>
+
+    <!-- Interactive Decision & Year-by-Year Speed Dock -->
+    <section id="interaction-dock" class="interaction-dock" aria-label="Zaman ve Kararlar">
+      <div id="active-event-box" class="active-event-box" hidden>
+        <div class="event-box-header">
+          <span id="active-event-icon" class="event-emblem" aria-hidden="true">📜</span>
+          <span id="active-event-tag" class="event-tag">KADER</span>
+          <h2 id="active-event-title" class="event-title"></h2>
+          <span id="lbl-paused-pill" class="paused-pill">DURAKLATILDI</span>
+        </div>
+        <p id="active-event-desc" class="event-desc"></p>
+        <div id="choice-buttons" class="choice-buttons"></div>
+      </div>
+
+      <div id="turn-controls" class="time-controls">
+        <div class="time-status-row">
+          <span id="time-date-label" class="time-date-label">Yıl 1348</span>
+          <span id="time-state-label" class="time-state-label">Akıyor • 2x</span>
+        </div>
+        <div class="time-progress-track" aria-hidden="true">
+          <div id="time-progress-fill" class="time-progress-fill"></div>
+        </div>
+        <div class="time-buttons-row">
+          <button id="btn-play-pause" class="btn-primary btn-play-pause" type="button">
+            <span id="play-pause-icon" aria-hidden="true">⏸</span>
+            <span id="play-pause-text">Duraklat</span>
+          </button>
+          <div class="speed-group" role="group" aria-label="Zaman Hızı">
+            <button id="btn-speed-1x" class="btn-speed" data-speed="1" type="button">1x</button>
+            <button id="btn-speed-2x" class="btn-speed active" data-speed="2" type="button">2x</button>
+            <button id="btn-speed-3x" class="btn-speed" data-speed="3" type="button">3x</button>
+          </div>
+          <button id="btn-step-year" class="btn-step-year" type="button" hidden>+1 Yıl</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav" aria-label="Ana Menü">
+      <button class="nav-item active" data-tab="chronicle" type="button" aria-current="page">
+        <span class="nav-icon" aria-hidden="true">📜</span>
+        <span id="nav-chronicle" class="nav-label">Günlük</span>
+      </button>
+      <button class="nav-item" data-tab="actions" type="button">
+        <span class="nav-icon" aria-hidden="true">⚔️</span>
+        <span id="nav-career" class="nav-label">Kariyer</span>
+      </button>
+      <button class="nav-item" data-tab="estates" type="button">
+        <span class="nav-icon" aria-hidden="true">🏰</span>
+        <span id="nav-estates" class="nav-label">Mülkler</span>
+      </button>
+      <button class="nav-item" data-tab="family" type="button">
+        <span class="nav-icon" aria-hidden="true">👪</span>
+        <span id="nav-family" class="nav-label">Aile</span>
+      </button>
+      <button class="nav-item" data-tab="character" type="button">
+        <span class="nav-icon" aria-hidden="true">🛡️</span>
+        <span id="nav-ledger" class="nav-label">Kayıt</span>
+      </button>
+    </nav>
+
+    <!-- Main Menu / Title Screen -->
+    <div id="title-screen" class="title-screen" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+      <div class="title-screen-top">
+        <button id="btn-menu-lang" class="btn-lang" type="button" aria-label="Dil Değiştir">TR / EN</button>
+      </div>
+      <div class="title-hero">
+        <div class="title-crest" aria-hidden="true">
+          <span class="crest-crown">👑</span>
+          <span class="crest-shield">🛡️</span>
+          <span class="crest-swords">⚔️</span>
+        </div>
+        <p class="modal-eyebrow">ANNO DOMINI</p>
+        <h1 id="menu-title" class="menu-title">Kül ve Taç Günlükleri</h1>
+        <p id="menu-subtitle" class="menu-subtitle">Orta Çağ Yaşam ve Hanedan Simülasyonu</p>
+      </div>
+      <div class="menu-actions">
+        <button id="btn-menu-continue" class="btn-primary btn-menu-item" type="button" disabled>
+          <span id="lbl-menu-continue" class="menu-btn-main">Hanedana Devam Et</span>
+          <span id="lbl-menu-continue-meta" class="menu-btn-sub">Kayıtlı aktif hanedan yok</span>
+        </button>
+        <button id="btn-menu-new" class="btn-choice btn-menu-item" type="button">
+          <span id="lbl-menu-new" class="menu-btn-main">⚔️ Yeni Hayata Başla</span>
+        </button>
+        <button id="btn-menu-archive" class="btn-choice btn-menu-item" type="button">
+          <span id="lbl-menu-archive" class="menu-btn-main">🏆 Hanedan Arşivi ve Başarımlar</span>
+        </button>
+        <button id="btn-menu-privacy" class="btn-subtle menu-privacy-link" type="button">🔒 Gizlilik ve Hakkında</button>
+      </div>
+    </div>
+
+    <!-- Achievement Toast -->
+    <div id="achievement-toast" class="achievement-toast" role="status" aria-live="polite" hidden>
+      <span id="toast-icon" class="toast-icon" aria-hidden="true">🏆</span>
+      <div class="toast-body">
+        <span id="toast-eyebrow" class="toast-eyebrow">Başarım Açıldı!</span>
+        <strong id="toast-title" class="toast-title"></strong>
+      </div>
+    </div>
+
+    <!-- Origin / Difficulty Selection Modal -->
+    <div id="origin-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="origin-title" hidden>
+      <div class="modal-card archive-modal-card">
+        <div class="panel-header">
+          <h2 id="origin-title" class="modal-title" style="margin-bottom:0;font-size:1.08rem;">Köken ve Zorluk Seç</h2>
+          <button id="btn-close-origin" class="btn-subtle" type="button">Kapat</button>
+        </div>
+        <p id="origin-overwrite-warn" class="origin-warn" hidden>⚠️ Mevcut kayıtlı hanedanın üzerine yazılacak.</p>
+        <div id="origin-options" class="origin-options"></div>
+        <div id="custom-origin-form" class="custom-origin-form" hidden>
+          <label class="custom-field">
+            <span id="lbl-custom-kingdom">Başlangıç Krallığı</span>
+            <select id="input-custom-kingdom" class="custom-input"></select>
+          </label>
+          <label class="custom-field">
+            <span id="lbl-custom-first">Ad (İsteğe bağlı)</span>
+            <input id="input-custom-first" class="custom-input" type="text" maxlength="24" placeholder="Rastgele için boş bırak" />
+          </label>
+          <label class="custom-field">
+            <span id="lbl-custom-surname">Hane / Soyadı (İsteğe bağlı)</span>
+            <input id="input-custom-surname" class="custom-input" type="text" maxlength="24" placeholder="Rastgele soyadı için boş bırak" />
+          </label>
+          <p id="lbl-custom-note" class="custom-note"></p>
+        </div>
+        <button id="btn-confirm-origin" class="btn-primary" type="button" style="margin-top:12px;">Onayla ve Başla</button>
+      </div>
+    </div>
+
+    <!-- Dynasty Archive & Achievements Modal -->
+    <div id="archive-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="archive-title" hidden>
+      <div class="modal-card archive-modal-card">
+        <div class="panel-header">
+          <h2 id="archive-title" class="modal-title" style="margin-bottom:0;font-size:1.1rem;">Hanedan Arşivi</h2>
+          <button id="btn-close-archive" class="btn-subtle" type="button">Kapat</button>
+        </div>
+        <div class="archive-tabs" role="tablist">
+          <button id="tab-achievements" class="btn-seg active" type="button">Başarımlar</button>
+          <button id="tab-lineage" class="btn-seg" type="button">Soy Ağacı</button>
+        </div>
+        <div id="archive-content" class="archive-content"></div>
+      </div>
+    </div>
+
+    <!-- Privacy Policy & About Modal -->
+    <div id="privacy-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="privacy-title" hidden>
+      <div class="modal-card archive-modal-card">
+        <div class="panel-header">
+          <h2 id="privacy-title" class="modal-title" style="margin-bottom:0;font-size:1.08rem;">Gizlilik Politikası &amp; Hakkında</h2>
+          <button id="btn-close-privacy" class="btn-subtle" type="button">Kapat</button>
+        </div>
+        <div class="archive-content">
+          <p id="privacy-version" class="modal-eyebrow" style="margin-bottom:4px;">Sürüm 1.0.0</p>
+          <p id="privacy-body-1" class="privacy-copy"></p>
+          <p id="privacy-body-2" class="privacy-copy"></p>
+          <p id="privacy-body-3" class="privacy-copy"></p>
+          <button id="btn-delete-all-data" class="btn-danger" type="button">Tüm Yerel Verileri Sil</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- In-App Confirmation Modal (replaces native browser confirm()) -->
+    <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
+      <div class="modal-card">
+        <h2 id="confirm-title" class="modal-title" style="font-size:1.1rem;">Onay Gerekli</h2>
+        <p id="confirm-message" class="modal-desc"></p>
+        <div class="confirm-actions">
+          <button id="btn-confirm-cancel" class="btn-subtle" type="button">Vazgeç</button>
+          <button id="btn-confirm-yes" class="btn-primary" type="button">Evet, Onayla</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Death / End-of-Life Chronicle Card Modal -->
+    <div id="death-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="death-title" hidden>
+      <div class="modal-card memorial-card">
+        <p id="death-eyebrow" class="modal-eyebrow">YAŞAM KARTI • MEMENTO MORI</p>
+        <h2 id="death-title" class="modal-title">Hikâyen Sona Erdi</h2>
+        <p id="death-cause" class="modal-desc"></p>
+        <div id="death-summary" class="death-summary"></div>
+        <div id="death-actions" class="death-actions">
+          <button id="btn-continue-heir" class="btn-primary" type="button" hidden>Varis Olarak Devam Et</button>
+          <button id="btn-share-card" class="btn-choice btn-menu-item" type="button">📤 Yaşam Kartını Paylaş</button>
+          <button id="btn-return-menu" class="btn-choice btn-menu-item" type="button">Ana Menüye Dön</button>
+          <button id="btn-restart" class="btn-subtle" type="button" hidden>Yeni Bir Soy Başlat</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="./js/i18n.js"></script>
+  <script defer src="./js/audio.js"></script>
+  <script defer src="./js/careers.js"></script>
+  <script defer src="./js/nobility.js"></script>
+  <script defer src="./js/estates.js"></script>
+  <script defer src="./js/governance.js"></script>
+  <script defer src="./js/chronicle.js"></script>
+  <script defer src="./js/world.js"></script>
+  <script defer src="./js/state.js"></script>
+  <script defer src="./js/events.js"></script>
+  <script defer src="./js/actions.js"></script>
+  <script defer src="./js/ui.js"></script>
+  <script defer src="./js/main.js"></script>
+</body>
+</html>

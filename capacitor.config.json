@@ -1,0 +1,30 @@
+{
+  "appId": "com.ashandcrown.lifesim",
+  "appName": "Ash & Crown",
+  "webDir": "www",
+  "backgroundColor": "#171411",
+  "ios": {
+    "contentInset": "never",
+    "preferredContentMode": "mobile",
+    "allowsLinkPreview": false,
+    "scrollEnabled": false,
+    "limitsNavigationsToAppBoundDomains": true,
+    "backgroundColor": "#171411"
+  },
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "capacitor"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "launchAutoHide": true,
+      "backgroundColor": "#14110f",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#171411"
+    }
+  }
+}

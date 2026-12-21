@@ -1,5 +1,8 @@
 name: iOS Build & App Store Connect
 
+permissions:
+  contents: read
+
 on:
   workflow_dispatch:
     inputs:

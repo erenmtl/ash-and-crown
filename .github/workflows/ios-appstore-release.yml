@@ -1,5 +1,8 @@
 name: iOS App Store & TestFlight Release
 
+permissions:
+  contents: read
+
 on:
   workflow_dispatch:
     inputs:

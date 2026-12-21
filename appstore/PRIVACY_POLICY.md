@@ -1,7 +1,8 @@
 # Privacy Policy — Chronicles of Ash & Crown (Kül ve Taç Günlükleri)
 
 **Effective Date:** December 20, 2026  
-**Contact:** `support@ashandcrown.example` *(replace with your real support email before submission)*
+**Live URL:** `https://erenmtl.github.io/ash-and-crown/privacy.html`  
+**Support:** `https://github.com/erenmtl/ash-and-crown/issues`
 
 ## English
 
